@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f3f0e8" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Lumen · Estudio de canal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Outfit:wght@350;420;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div class="brand">
+          <span class="mark" aria-hidden="true"></span>
+          <div>
+            <p class="eyebrow">Prototipo · simulación</p>
+            <h1>Lumen</h1>
+          </div>
+        </div>
+        <p class="disclaimer">
+          Números de estudio. No genera visitas reales ni ingresos.
+        </p>
+      </header>
+
+      <nav class="modes" aria-label="Modos">
+        <button class="mode is-active" data-mode="libre" type="button">
+          Libre
+        </button>
+        <button class="mode" data-mode="monetizacion" type="button">
+          Monetización
+        </button>
+        <button class="mode" data-mode="money" type="button">Money print</button>
+      </nav>
+
+      <main>
+        <section class="panel is-active" id="panel-libre" data-panel="libre">
+          <div class="hero-card">
+            <p class="kicker">Vista previa del canal</p>
+            <div class="hero-metrics">
+              <article>
+                <span>Visitas</span>
+                <strong id="libre-views-hero">10M</strong>
+              </article>
+              <article>
+                <span>Likes</span>
+                <strong id="libre-likes-hero">400k</strong>
+              </article>
+              <article>
+                <span>Suscriptores</span>
+                <strong id="libre-subs-hero">200k</strong>
+              </article>
+            </div>
+            <div class="ratio-row">
+              <span>Ratio de likes</span>
+              <strong id="libre-ratio">4,0%</strong>
+            </div>
+          </div>
+
+          <div class="stack">
+            <article class="control">
+              <div class="control-head">
+                <h2>Visitas</h2>
+                <output id="libre-views-out">10.000.000</output>
+              </div>
+              <div class="chips" data-target="views">
+                <button type="button" data-value="10000000">10M</button>
+                <button type="button" data-value="20000000">20M</button>
+                <button type="button" data-value="40000000">40M</button>
+                <button type="button" data-value="50000000">50M</button>
+              </div>
+              <input
+                id="views-slider"
+                type="range"
+                min="100000"
+                max="50000000"
+                step="100000"
+                value="10000000"
+              />
+            </article>
+
+            <article class="control">
+              <div class="control-head">
+                <h2>Likes</h2>
+                <output id="libre-likes-out">400.000</output>
+              </div>
+              <label class="toggle">
+                <input id="likes-linked" type="checkbox" checked />
+                <span>Ajustar likes con las visitas</span>
+              </label>
+              <div class="chips" data-target="likes">
+                <button type="button" data-value="800000">800k</button>
+                <button type="button" data-value="1000000">1M</button>
+                <button type="button" data-value="2000000">2M</button>
+              </div>
+              <input
+                id="likes-slider"
+                type="range"
+                min="1000"
+                max="4000000"
+                step="1000"
+                value="400000"
+              />
+            </article>
+
+            <article class="control">
+              <div class="control-head">
+                <h2>Suscriptores</h2>
+                <output id="libre-subs-out">200.000</output>
+              </div>
+              <div class="chips" data-target="subs">
+                <button type="button" data-value="10000">10k</button>
+                <button type="button" data-value="200000">200k</button>
+                <button type="button" data-value="500000">500k</button>
+              </div>
+              <input
+                id="subs-slider"
+                type="range"
+                min="1000"
+                max="1000000"
+                step="1000"
+                value="200000"
+              />
+            </article>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-monetizacion" data-panel="monetizacion">
+          <div class="hero-card">
+            <p class="kicker">Programa de Socios</p>
+            <h2 class="hero-title" id="ypp-title">Aún no cumples</h2>
+            <p class="hero-copy" id="ypp-copy">
+              Hace falta 1.000 suscriptores y 4.000 horas públicas, o 10M de
+              vistas de Shorts en 90 días.
+            </p>
+            <div class="path-switch" role="tablist" aria-label="Vía de horas">
+              <button class="is-active" data-path="long" type="button">
+                Vídeos largos
+              </button>
+              <button data-path="shorts" type="button">Shorts</button>
+            </div>
+          </div>
+
+          <div class="req-grid">
+            <article class="req">
+              <div class="req-top">
+                <span>Suscriptores</span>
+                <strong id="ypp-subs-label">420 / 1.000</strong>
+              </div>
+              <div class="bar"><i id="ypp-subs-bar"></i></div>
+              <input
+                id="ypp-subs"
+                type="range"
+                min="0"
+                max="2000"
+                step="10"
+                value="420"
+              />
+            </article>
+
+            <article class="req" id="req-hours">
+              <div class="req-top">
+                <span>Horas de visualización</span>
+                <strong id="ypp-hours-label">1.800 / 4.000</strong>
+              </div>
+              <div class="bar"><i id="ypp-hours-bar"></i></div>
+              <input
+                id="ypp-hours"
+                type="range"
+                min="0"
+                max="8000"
+                step="50"
+                value="1800"
+              />
+            </article>
+
+            <article class="req is-hidden" id="req-shorts">
+              <div class="req-top">
+                <span>Vistas de Shorts · 90 días</span>
+                <strong id="ypp-shorts-label">2,4M / 10M</strong>
+              </div>
+              <div class="bar"><i id="ypp-shorts-bar"></i></div>
+              <input
+                id="ypp-shorts"
+                type="range"
+                min="0"
+                max="15000000"
+                step="100000"
+                value="2400000"
+              />
+            </article>
+          </div>
+
+          <article class="plan-card">
+            <p class="kicker">Plan para cumplir</p>
+            <ul class="plan-list" id="ypp-plan"></ul>
+          </article>
+        </section>
+
+        <section class="panel" id="panel-money" data-panel="money">
+          <div class="hero-card money-hero">
+            <p class="kicker">Objetivo diario</p>
+            <strong class="money-target" id="money-target-hero">$4.000</strong>
+            <p class="hero-copy" id="money-need">
+              Con un RPM de $3,20 hacen falta 1.250.000 visitas al día.
+            </p>
+          </div>
+
+          <article class="control">
+            <div class="control-head">
+              <h2>Ingresos / día</h2>
+              <output id="money-target-out">$4.000</output>
+            </div>
+            <div class="chips" data-target="money">
+              <button type="button" data-value="2000">$2k</button>
+              <button type="button" data-value="4000">$4k</button>
+              <button type="button" data-value="6000">$6k</button>
+              <button type="button" data-value="10000">$10k</button>
+            </div>
+            <input
+              id="money-slider"
+              type="range"
+              min="500"
+              max="15000"
+              step="100"
+              value="4000"
+            />
+          </article>
+
+          <article class="control">
+            <div class="control-head">
+              <h2>RPM estimado</h2>
+              <output id="rpm-out">$3,20</output>
+            </div>
+            <div class="chips" data-target="rpm">
+              <button type="button" data-value="1.5">Gaming</button>
+              <button type="button" data-value="3.2">General</button>
+              <button type="button" data-value="5.5">Tech</button>
+              <button type="button" data-value="8">Finanzas</button>
+            </div>
+            <input
+              id="rpm-slider"
+              type="range"
+              min="0.5"
+              max="12"
+              step="0.1"
+              value="3.2"
+            />
+          </article>
+
+          <div class="calc-grid">
+            <article>
+              <span>Visitas / día</span>
+              <strong id="need-views">1,25M</strong>
+            </article>
+            <article>
+              <span>Visitas / mes</span>
+              <strong id="need-views-month">37,5M</strong>
+            </article>
+            <article>
+              <span>Ingresos / mes</span>
+              <strong id="need-month">$120.000</strong>
+            </article>
+            <article>
+              <span>Vídeos / día</span>
+              <strong id="need-videos">13</strong>
+            </article>
+          </div>
+
+          <article class="control slim">
+            <div class="control-head">
+              <h2>Media por vídeo</h2>
+              <output id="avg-out">100.000</output>
+            </div>
+            <input
+              id="avg-slider"
+              type="range"
+              min="10000"
+              max="500000"
+              step="5000"
+              value="100000"
+            />
+          </article>
+
+          <div class="run-card">
+            <div class="run-head">
+              <div>
+                <p class="kicker">Simulación del día</p>
+                <strong id="run-status">Listo para ejecutar</strong>
+              </div>
+              <button class="run-btn" id="run-btn" type="button">Ejecutar</button>
+            </div>
+            <div class="bar thick"><i id="run-bar"></i></div>
+            <div class="run-metrics">
+              <article>
+                <span>Ingresos</span>
+                <strong id="run-revenue">$0</strong>
+              </article>
+              <article>
+                <span>Visitas</span>
+                <strong id="run-views">0</strong>
+              </article>
+              <article>
+                <span>Hora</span>
+                <strong id="run-hour">00:00</strong>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
